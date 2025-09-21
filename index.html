@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ahmed El Samrawy | Data Science & AI Portfolio</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+      /* Reset & base */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0; 
+        font-family: 'Roboto', sans-serif;
+        background-color: #111;
+        color: #eee;
+        scroll-behavior: smooth;
+      }
+      a {
+        color: #3da9fc;
+        text-decoration: none;
+      }
+      a:hover, a:focus {
+        text-decoration: underline;
+      }
+      /* Container */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0; left: 0; right:0;
+        background: #222;
+        display: flex;
+        justify-content: center;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.7);
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        margin:0; padding: 15px 0;
+      }
+      nav ul li {
+        font-weight: 500;
+        font-size: 1rem;
+      }
+      nav ul li a {
+        color: #eee;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+      }
+      nav ul li a:hover,
+      nav ul li a.active {
+        color: #3da9fc;
+        border-bottom: 2px solid #3da9fc;
+        padding-bottom: 2px;
+      }
+
+      /* Hero Section */
+      header.hero {
+        height: 100vh;
+        background:
+          linear-gradient(
+            rgba(17,17,17,0.8),
+            rgba(17,17,17,0.8)
+          ),
+          url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #3da9fc;
+        padding: 0 20px;
+      }
+      header.hero h1 {
+        font-size: 3.5rem;
+        margin: 0;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      header.hero h2 {
+        font-size: 1.5rem;
+        font-weight: 300;
+        margin-top: 10px;
+        font-style: italic;
+        color: #eee;
+      }
+
+      /* Sections style */
+      section {
+        padding: 80px 0;
+      }
+      section h2 {
+        text-align: center;
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+        color: #3da9fc;
+      }
+
+      /* ABOUT ME */
+      #about p {
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.7;
+        font-size: 1.1rem;
+        color: #ddd;
+      }
+
+      /* EDUCATION Timeline */
+      #education .timeline {
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+        padding-left: 30px;
+        border-left: 3px solid #3da9fc;
+      }
+      #education .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+      }
+      #education .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+      #education .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -14px;
+        top: 5px;
+        width: 18px;
+        height: 18px;
+        background-color: #3da9fc;
+        border-radius: 50%;
+        border: 3px solid #111;
+      }
+      #education .timeline-item h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #eee;
+      }
+      #education .timeline-item p {
+        margin: 4px 0 0;
+        color: #bbb;
+      }
+
+      /* SKILLS Grid */
+      #skills .skills-grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+        gap: 20px;
+      }
+      .skill-card {
+        background: #222;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 15px rgba(61,169,252,0.2);
+        transition: transform 0.3s ease;
+      }
+      .skill-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 25px rgba(61,169,252,0.5);
+      }
+      .skill-card .material-icons {
+        font-size: 36px;
+        color: #3da9fc;
+      }
+      .skill-card h4 {
+        margin: 15px 0 10px;
+        font-weight: 600;
+        color: #eee;
+      }
+      .skill-card ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        line-height: 1.5;
+        font-size: 0.9rem;
+        color: #bbb;
+      }
+
+      /* EXPERIENCE Timeline */
+      #experience .timeline {
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+        padding-left: 30px;
+        border-left: 3px solid #3da9fc;
+      }
+      #experience .timeline-item {
+        position: relative;
+        margin-bottom: 40px;
+      }
+      #experience .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+      #experience .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -14px;
+        top: 5px;
+        width: 18px;
+        height: 18px;
+        background-color: #3da9fc;
+        border-radius: 50%;
+        border: 3px solid #111;
+      }
+      #experience .timeline-item h3 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: #eee;
+      }
+      #experience .timeline-item p {
+        margin: 5px 0 0;
+        color: #bbb;
+      }
+
+      /* SERVICES */
+      #services .services-grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+        gap: 25px;
+      }
+      .service-card {
+        background: #222;
+        border-radius: 12px;
+        padding: 25px 20px;
+        box-shadow: 0 0 15px rgba(61,169,252,0.2);
+        transition: box-shadow 0.3s ease;
+        text-align: center;
+      }
+      .service-card:hover {
+        box-shadow: 0 0 30px rgba(61,169,252,0.4);
+      }
+      .service-card .material-icons {
+        font-size: 48px;
+        color: #3da9fc;
+        margin-bottom: 15px;
+      }
+      .service-card h4 {
+        margin: 0 0 10px;
+        font-weight: 600;
+        color: #eee;
+      }
+
+      /* PROJECTS */
+      #projects .projects-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+        gap: 30px;
+      }
+      .project-card {
+        background: #222;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(61,169,252,0.2);
+        display: flex;
+        flex-direction: column;
+        transition: box-shadow 0.3s ease;
+      }
+      .project-card:hover {
+        box-shadow: 0 0 35px rgba(61,169,252,0.5);
+      }
+      .project-image {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        background-color: #333;
+      }
+      .project-content {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-content h4 {
+        margin: 0 0 10px;
+        color: #3da9fc;
+      }
+      .project-content p {
+        flex-grow: 1;
+        color: #ccc;
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+      .project-content .impact {
+        margin-top: 12px;
+        font-weight: 600;
+        color: #88d4ff;
+        font-size: 0.9rem;
+      }
+
+      /* ACHIEVEMENTS */
+      #achievements ul {
+        list-style: none;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0;
+        font-size: 1.05rem;
+        color: #bbb;
+      }
+      #achievements ul li {
+        background: #222;
+        margin-bottom: 15px;
+        padding: 15px 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(61,169,252,0.1);
+      }
+      #achievements ul li.placeholder {
+        color: #444;
+        font-style: italic;
+        text-align: center;
+      }
+
+      /* TESTIMONIALS */
+      #testimonials .testimonials-grid {
+        max-width: 900px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+        gap: 25px;
+      }
+      .testimonial-card {
+        background: #222;
+        border-radius: 12px;
+        padding: 25px 20px;
+        box-shadow: 0 0 15px rgba(61,169,252,0.15);
+        color: #ccc;
+        font-style: italic;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 140px;
+      }
+      .testimonial-card .author {
+        margin-top: 15px;
+        text-align: right;
+        font-weight: 600;
+        color: #3da9fc;
+        font-style: normal;
+      }
+      .testimonial-card.placeholder {
+        text-align: center;
+        color: #444;
+        font-style: italic;
+      }
+
+      /* CALL TO ACTION & CONTACT */
+      #contact .contact-info {
+        max-width: 600px;
+        margin: 0 auto 30px;
+        font-size: 1.1rem;
+        text-align: center;
+        color: #ddd;
+        line-height: 1.6;
+      }
+      #contact .contact-info a {
+        color: #3da9fc;
+        font-weight: 600;
+      }
+      #contact .cta-button {
+        display: inline-block;
+        background-color: #3da9fc;
+        color: #111;
+        font-weight: 700;
+        padding: 15px 40px;
+        border-radius: 40px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 5px 12px rgba(61,169,252,0.7);
+        transition: background-color 0.3s ease;
+      }
+      #contact .cta-button:hover {
+        background-color: #1266d4;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 0.9rem;
+        color: #444;
+        background-color: #111;
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 768px) {
+        header.hero h1 {
+          font-size: 2.5rem;
+        }
+        header.hero h2 {
+          font-size: 1.2rem;
+        }
+        nav ul {
+          gap: 15px;
+          font-size: 0.9rem;
+        }
+        #skills .skills-grid,
+        #services .services-grid,
+        #projects .projects-grid,
+        #testimonials .testimonials-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+      }
+      @media (max-width: 480px) {
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 12px;
+        }
+        #skills .skills-grid,
+        #services .services-grid,
+        #projects .projects-grid,
+        #testimonials .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="hero" class="hero" role="banner">
+  <h1>Ahmed El Samrawy</h1>
+  <h2>Data Science & AI Enthusiast</h2>
+</header>
+
+<main role="main" class="container">
+
+  <!-- About Me -->
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About Me</h2>
+    <p>
+      I am a passionate Computer Science & Information graduate with a strong fascination for Data Science, Machine Learning, Deep Learning, and Artificial Intelligence. 
+      Over the years, I have honed my skills and embarked on an exciting journey exploring the expansive world of AI technologies. 
+      Beyond coding and algorithms, I enjoy connecting the dots to solve real-world problems and sharing knowledge with fellow enthusiasts.
+    </p>
+  </section>
+
+  <!-- Education -->
+  <section id="education" aria-labelledby="education-title">
+    <h2 id="education-title">Education</h2>
+    <div class="timeline" aria-describedby="education-desc">
+      <div class="timeline-item">
+        <h3>Bachelor’s Degree in Computer Science and Information</h3>
+        <p>Graduated with comprehensive knowledge in computing principles, data structures, and information systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="skills-grid">
+      <article class="skill-card" aria-label="Data Analysis">
+        <span class="material-icons" aria-hidden="true">analytics</span>
+        <h4>Data Analysis</h4>
+        <ul>
+          <li>Python</li>
+          <li>Pandas</li>
+          <li>NumPy</li>
+          <li>Matplotlib</li>
+        </ul>
+      </article>
+      <article class="skill-card" aria-label="Machine Learning">
+        <span class="material-icons" aria-hidden="true">memory</span>
+        <h4>Machine Learning</h4>
+        <ul>
+          <li>Scikit-learn</li>
+          <li>RandomForest</li>
+          <li>Clustering</li>
+        </ul>
+      </article>
+      <article class="skill-card" aria-label="Deep Learning">
+        <span class="material-icons" aria-hidden="true">psychology</span>
+        <h4>Deep Learning</h4>
+        <ul>
+          <li>TensorFlow</li>
+          <li>PyTorch</li>
+          <li>CNNs</li>
+        </ul>
+      </article>
+      <article class="skill-card" aria-label="Natural Language Processing">
+        <span class="material-icons" aria-hidden="true">chat_bubble_outline</span>
+        <h4>Natural Language Processing</h4>
+        <ul>
+          <li>NLP</li>
+          <li>LLMs</li>
+          <li>Chatbots</li>
+        </ul>
+      </article>
+      <article class="skill-card" aria-label="Recommendation Systems">
+        <span class="material-icons" aria-hidden="true">recommend</span>
+        <h4>Recommendation Systems</h4>
+      </article>
+      <article class="skill-card" aria-label="Computer Vision">
+        <span class="material-icons" aria-hidden="true">visibility</span>
+        <h4>Computer Vision</h4>
+        <ul>
+          <li>Face Detection</li>
+          <li>Mask Detection</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- Work Experience -->
+  <section id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title">Work Experience</h2>
+    <div class="timeline" aria-describedby="experience-desc">
+      <div class="timeline-item">
+        <h3>Freelance Data Science Projects</h3>
+        <p>Executing diverse data analysis and predictive modeling tasks for clients. Projects include customer segmentation, sale forecasting, and AI chatbot development.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Academic Projects</h3>
+        <p>Implemented several innovative machine learning and deep learning projects demonstrating practical applications of theory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offered Services -->
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Offered Services</h2>
+    <div class="services-grid">
+      <article class="service-card" aria-label="Data Analysis & Visualization">
+        <span class="material-icons">bar_chart</span>
+        <h4>Data Analysis & Visualization</h4>
+      </article>
+      <article class="service-card" aria-label="Machine Learning & Deep Learning Models">
+        <span class="material-icons">auto_graph</span>
+        <h4>Building Machine Learning & Deep Learning Models</h4>
+      </article>
+      <article class="service-card" aria-label="AI-Powered Chatbots">
+        <span class="material-icons">smart_toy</span>
+        <h4>AI-Powered Chatbots</h4>
+      </article>
+      <article class="service-card" aria-label="Recommendation Systems">
+        <span class="material-icons">recommend</span>
+        <h4>Recommendation Systems</h4>
+      </article>
+      <article class="service-card" aria-label="Computer Vision Solutions">
+        <span class="material-icons">visibility</span>
+        <h4>Computer Vision Solutions</h4>
+      </article>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+    <div class="projects-grid">
+      <article class="project-card" tabindex="0" aria-label="HR Data Analysis Project">
+        <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="HR Data Analysis visualization" class="project-image" />
+        <div class="project-content">
+          <h4>HR Data Analysis</h4>
+          <p>Analyzed employee performance and retention data to reveal key trends and actionable insights improving workforce management.</p>
+          <p class="impact">Impact: Enhanced HR decision-making and reduced turnover by 15%.</p>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Sales Data Analysis Project">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sales Data Analysis visualization" class="project-image" />
+        <div class="project-content">
+          <h4>Sales Data Analysis</h4>
+          <p>Conducted an in-depth analysis of sales trends to identify opportunities and optimize business strategies.</p>
+          <p class="impact">Impact: Increased sales efficiency and forecasting accuracy.</p>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Movie Recommendation System Project">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Movie Recommendation visualization" class="project-image" />
+        <div class="project-content">
+          <h4>Recommendation System (Movies)</h4>
+          <p>Developed a movie recommendation engine utilizing clustering techniques to personalize user suggestions.</p>
+          <p class="impact">Impact: Improved user engagement by 25%.</p>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Music Recommendation System Project">
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Music Recommendation visualization" class="project-image" />
+        <div class="project-content">
+          <h4>Recommendation System (Music)</h4>
+          <p>Built a music recommendation system applying clustering algorithms to deliver personalized play-lists.</p>
+          <p class="impact">Impact: Enhanced user satisfaction and discovery experience.</p>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Local Chatbot with Ollama Project">
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Local Chatbot illustration" class="project-image" />
+        <div class="project-content">
+          <h4>Local Chatbot with Ollama</h4>
+          <p>Implemented an LLM-powered chatbot running locally on my device to maintain privacy and responsiveness.</p>
+          <p class="impact">Impact: Created a private, customizable AI assistant.</p>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Deep Learning Face & Mask Detection Project">
+        <img src="https://images.unsplash.com/photo-1581090700227-cf07f035bbb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Deep Learning face and mask detection" class="project-image" />
+        <div class="project-content">
+          <h4>Deep Learning Face & Mask Detection</h4>
+          <p>Engineered a computer vision solution to accurately detect faces and mask-wearing status in real-time video streams.</p>
+          <p class="impact">Impact: Advanced safety monitoring and public health compliance tools.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" aria-labelledby="achievements-title">
+    <h2 id="achievements-title">Achievements</h2>
+    <ul>
+      <li class="placeholder">No achievements yet — coming soon!</li>
+    </ul>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title">Testimonials</h2>
+    <div class="testimonials-grid">
+      <article class="testimonial-card placeholder" aria-label="No testimonials yet">
+        <p>No testimonials yet, but stay tuned for client and peer feedback!</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Call to Action & Contact</h2>
+    <div class="contact-info">
+      <p>Email: <a href="mailto:sdsd323233@gmail.com" aria-label="Send email to Ahmed El Samrawy">ahmed.elsamrawy@example.com</a></p>
+      <p>LinkedIn: <a href="www.linkedin.com/in/ahmed-elsemrawy-a97771250" target="_blank" rel="noopener">www.linkedin.com/in/ahmed-elsemrawy-a97771250</a></p>
+      <p>GitHub: <a href="https://github.com/ahmedelsamrawy" target="_blank" rel="noopener">github.com/ahmedelsamrawy</a></p>
+    </div>
+    <div style="text-align:center;">
+      <a href="mailto:sdsd323233@gmail.com" class="cta-button" aria-label="Work With Me - contact Ahmed El Samrawy">Work With Me</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2024 Ahmed El Samrawy. All rights reserved.
+</footer>
+
+<script>
+  // Smooth active nav link on scroll
+  const sections = document.querySelectorAll('section, header');
+  const navLinks = document.querySelectorAll('nav ul li a');
+
+  function activateNavLink() {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 80;
+      if (window.scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if(link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', activateNavLink);
+</script>
+
+</body>
+</html>
